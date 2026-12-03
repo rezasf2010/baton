@@ -1,0 +1,20 @@
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14"]
+build-backend = "uv_build"
+
+[project]
+name = "brainkit"
+version = "0.1.0"
+description = "A personal assistant with Markdown memory"
+requires-python = ">=3.12"
+readme = "README.md"
+license = "MIT"
+
+[project.scripts]
+brainkit = "brainkit.cli:main"
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.uv.build-backend]
+module-root = ""

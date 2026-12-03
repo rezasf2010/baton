@@ -1,0 +1,10 @@
+{
+  "getUpdates": {"ok":true,"result":[
+    {"update_id":10,"message":{"message_id":1,"chat":{"id":0},"document":{"file_id":"ignored"}}},
+    {"update_id":11,"message":{"message_id":2,"chat":{"id":123456789},"text":"From Alex"}},
+    {"update_id":12,"message":{"message_id":3,"chat":{"id":123456789},"message_thread_id":7,"caption":"Agenda","document":{"file_id":"document","file_name":"../agenda.txt"}}}
+  ]},
+  "getFile":{"ok":true,"result":{"file_path":"documents/agenda.txt"}},
+  "createForumTopic":{"ok":true,"result":{"message_thread_id":7,"name":"work"}},
+  "sendMessage":{"ok":true,"result":{"message_id":4}}
+}

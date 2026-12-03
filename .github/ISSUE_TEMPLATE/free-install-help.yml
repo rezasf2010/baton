@@ -1,0 +1,39 @@
+name: Free install help
+description: Free help to install Baton (first 5 people), in exchange for blunt feedback.
+title: "Free install help"
+labels: ["install-help"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying Baton. Never paste a token, key or chat ID here: this issue is public.
+  - type: input
+    id: server
+    attributes:
+      label: OS / server
+      description: For example "Ubuntu 24.04 on a 2 GB VPS" or "Debian 12 at home".
+    validations:
+      required: true
+  - type: checkboxes
+    id: clis
+    attributes:
+      label: Which AI CLIs do you have (or plan to use)?
+      options:
+        - label: Claude Code
+        - label: Codex CLI
+        - label: Gemini CLI
+        - label: None yet
+  - type: dropdown
+    id: telegram
+    attributes:
+      label: Do you use Telegram?
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Where you are stuck, or what you want Baton to do for you.
