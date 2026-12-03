@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baton: a second brain that keeps working when Claude hits its limit</title>
+<meta name="description" content="Self-hosted second brain on Telegram. Memory in markdown and git. When one AI subscription hits its limit, the job moves to the next. Free and open source.">
+<style>
+:root{--ink:#0f1117;--panel:#171a22;--text:#e6e6e6;--muted:#9aa0aa;--amber:#f2a541;--green:#3fb950}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--ink);color:var(--text)}
+main{max-width:800px;margin:0 auto;padding:32px 20px 64px}
+header{font:700 20px ui-monospace,Menlo,monospace;color:var(--amber)}
+h1{font-size:38px;line-height:1.15;margin:36px 0 12px}h2{margin-top:44px;font-size:24px}
+.lead{font-size:19px;color:var(--muted)}
+.btn{display:inline-block;background:var(--amber);color:var(--ink);text-decoration:none;font-weight:700;padding:12px 20px;border-radius:10px;margin:16px 12px 0 0}
+.btn.alt{background:transparent;color:var(--text);border:1px solid var(--muted)}
+pre{background:var(--panel);border-radius:10px;padding:16px;overflow:auto;font:14px/1.5 ui-monospace,Menlo,monospace}
+.ok{color:var(--green)}.warn{color:var(--amber)}.dim{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--panel);border-radius:10px;padding:16px}
+.card b{color:var(--amber)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid #2a2f3a;padding:8px;text-align:left}
+a{color:var(--amber)}footer{margin-top:56px;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<header>baton_</header>
+
+<h1>Your second brain keeps working when Claude hits its limit.</h1>
+<p class="lead">Baton is a self-hosted assistant you talk to on Telegram. It remembers in plain markdown in your own git repo, and runs on the AI subscriptions you already pay for. When one hits its usage limit, the job passes to the next, with the plan and notes intact.</p>
+<a class="btn" href="https://github.com/rezasf2010/baton">View on GitHub</a>
+<a class="btn alt" href="https://github.com/rezasf2010/baton/issues/new?template=free-install-help.yml">Get free install help (5 spots)</a>
+
+<h2>What a limit looks like</h2>
+<pre><span class="dim">[telegram]</span> you: summarize this week's notes and draft the plan for Monday
+<span class="dim">[job 7f3a]</span> plan: 1 read areas  2 summarize  3 draft plan
+<span class="dim">[claude]</span>   step 1 done, step 2 done
+<span class="warn">[claude]   usage limit reached, resets 14:00</span>
+<span class="dim">[baton]</span>    switch job 7f3a to codex?  /switch 7f3a
+<span class="dim">[codex]</span>    reads plan + notes, continues at step 3
+<span class="ok">[job 7f3a] done. commit a1c9e2 "Monday plan"</span></pre>
+
+<h2>Why it is different</h2>
+<div class="grid">
+<div class="card"><b>Fallback across subscriptions</b><br>Claude Code first, then Codex, then Gemini. Ask before switching, or switch automatically.</div>
+<div class="card"><b>Jobs that survive a handoff</b><br>Each job has a plan and a log, so the next model picks up where the last one stopped.</div>
+<div class="card"><b>Memory you own</b><br>Markdown files in your git repo. Readable, diffable, no lock-in, full-text search.</div>
+<div class="card"><b>Command gate</b><br>Tools run only from an allow-list, inside a sandbox, with a log of every request.</div>
+<div class="card"><b>Council</b><br>Ask three models the same hard question; they answer, read each other, and one writes the verdict.</div>
+<div class="card"><b>Topics and reviews</b><br>One Telegram topic per area of your life, with scheduled reviews.</div>
+</div>
+
+<h2>What you need</h2>
+<table>
+<tr><th>Thing</th><th>Notes</th></tr>
+<tr><td>A small Linux server</td><td>Any VPS or a free-tier cloud VM. Python 3.12+.</td></tr>
+<tr><td>At least one AI CLI</td><td>Claude Code, Codex or Gemini CLI, signed in. More = more fallback.</td></tr>
+<tr><td>A Telegram bot</td><td>Made with BotFather in 2 minutes.</td></tr>
+</table>
+
+<h2>Quick start</h2>
+<pre>git clone https://github.com/rezasf2010/baton baton && cd baton
+uv sync --locked
+uv run brainkit check-config
+uv run brainkit listen</pre>
+<p>Full guide: <a href="https://github.com/rezasf2010/baton/blob/main/docs/install.md">docs/install.md</a>.</p>
+
+<h2>Honest notes</h2>
+<ul>
+<li>A young project by one independent developer. Expect rough edges; issues are welcome.</li>
+<li>It runs AI CLIs on your server with your accounts. Read the code and the command gate before you trust it.</li>
+<li>Free and MIT licensed. The first 5 people who ask get free help to install it, in exchange for blunt feedback.</li>
+</ul>
+
+<footer>Baton (Brain Kit) · MIT · <a href="https://github.com/rezasf2010/baton">Source</a></footer>
+</main>
+</body>
+</html>
