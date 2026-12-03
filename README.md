@@ -42,9 +42,10 @@ uv run brainkit check-config
 uv run pytest -q
 ```
 
-Then follow [docs/install.md](docs/install.md) to add your chat ID and bot
-token and start the service. The Python package and the command are still
-called `brainkit`.
+`check-config` says "valid" even before you write a config, because every
+setting is optional. Then follow [docs/install.md](docs/install.md) to add
+your chat ID and bot token and start the service. The Python package and the
+command are still called `brainkit`.
 
 ## Honest notes
 
